@@ -1,0 +1,4 @@
+/daemon/target/
+/build/
+*.log
+*.tmp

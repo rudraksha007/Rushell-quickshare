@@ -1,0 +1,24 @@
+[package]
+name = "rushell-quickshare"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+anyhow = "1.0"
+dirs = "6.0"
+libc = "0.2"
+rqs_lib = { git = "https://github.com/rudraksha007/open-quickshare", rev = "a8b8344e86a770ff9cd86e6ef0129115979f55f7" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.43", features = [
+    "macros",
+    "rt",
+    "rt-multi-thread",
+    "net",
+    "sync",
+    "time",
+    "io-util",
+    "signal",
+] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
