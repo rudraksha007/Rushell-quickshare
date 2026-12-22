@@ -16,3 +16,17 @@ Uses our fork of `open-quickshare` (`https://github.com/rudraksha007/open-quicks
 ```bash
 cargo build --release --manifest-path daemon/Cargo.toml
 ```
+
+## Packaging
+
+`rushell-quickshare` is bundled into the `rushell-files` Arch Linux package (`/usr/bin/rushell-quickshare`), while `QuickShareService.qml` and `qmldir` are shipped with the core `rushell` package (`/usr/share/rushell/main/modules/quickshare/`) because `ActionCenter.qml` and `ShellFrame.qml` import them directly.
+
+When a GitHub Release is published in this repository, `.github/workflows/release-arch.yml` can trigger a `rushell-files` rebuild in the central `rudraksha007/Rushell` pacman repository if `RUSHELL_REPO_DISPATCH_TOKEN` is configured.
+
+Install via pacman:
+
+```bash
+sudo pacman -S rushell-files
+```
+
+See the main [Rushell ARCH_REPO.md](https://github.com/rudraksha007/Rushell/blob/master/docs/ARCH_REPO.md) for repository configuration and secret setup.

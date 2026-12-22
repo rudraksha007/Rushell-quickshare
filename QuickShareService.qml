@@ -1,6 +1,6 @@
 pragma Singleton
+pragma ComponentBehavior: Bound
 import QtQuick
-import Quickshell
 import Quickshell.Io
 
 QtObject {
@@ -23,12 +23,10 @@ QtObject {
     }
 
     function sendCommand(payload) {
-        let proc = cmdComponent.createObject(qs, {
-            payloadJson: JSON.stringify(payload)
+        cmdComponent.createObject(qs, {
+            payloadJson: JSON.stringify(payload),
+            running: true
         });
-        if (proc) {
-            proc.running = true;
-        }
     }
 
     function notifyIncoming(tr) {
@@ -46,14 +44,12 @@ QtObject {
         let pin = tr.pin_code ? (" (PIN: " + tr.pin_code + ")") : "";
         let summary = "Quick Share from " + peer + pin;
 
-        let proc = notifyActionComponent.createObject(qs, {
+        notifyActionComponent.createObject(qs, {
             transferId: tr.id,
             summaryText: summary,
-            bodyText: files
+            bodyText: files,
+            running: true
         });
-        if (proc) {
-            proc.running = true;
-        }
     }
 
     function handleTransferEvent(tr) {
@@ -69,11 +65,11 @@ QtObject {
             if (tr.kind === "inbound" && tr.state === "Finished") {
                 let peer = tr.peer_name || "Nearby Device";
                 let files = Array.isArray(tr.files) && tr.files.length > 0 ? tr.files.join(", ") : "Transfer complete";
-                let doneProc = notifyDoneComponent.createObject(qs, {
+                notifyDoneComponent.createObject(qs, {
                     summaryText: "Quick Share received from " + peer,
-                    bodyText: files
+                    bodyText: files,
+                    running: true
                 });
-                if (doneProc) doneProc.running = true;
             }
         }
     }

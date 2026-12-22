@@ -1,0 +1,26 @@
+name: Notify Rushell Repo on Quick Share Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  dispatch-central-repo:
+    name: Trigger rushell-files Rebuild in Central Repo
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch module-release to rudraksha007/Rushell
+        env:
+          DISPATCH_TOKEN: ${{ secrets.RUSHELL_REPO_DISPATCH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${DISPATCH_TOKEN:-}" ]]; then
+            echo "::notice::RUSHELL_REPO_DISPATCH_TOKEN not set; skipping central pacman repo dispatch."
+            exit 0
+          fi
+          curl -fsSL -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${DISPATCH_TOKEN}" \
+            https://api.github.com/repos/rudraksha007/Rushell/dispatches \
+            -d "{\"event_type\":\"module-release\",\"client_payload\":{\"package\":\"rushell-files\",\"submodule\":\"modules/quickshare\",\"ref\":\"${GITHUB_REF_NAME}\"}}"
